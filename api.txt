@@ -1,0 +1,645 @@
+MC jar: /home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/26.3/minecraft-merged-deobf-26.3.jar
+===== net.minecraft.world.inventory.ChestMenu
+Compiled from "ChestMenu.java"
+public class net.minecraft.world.inventory.ChestMenu extends net.minecraft.world.inventory.AbstractContainerMenu {
+  public static net.minecraft.world.inventory.ChestMenu oneRow(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu twoRows(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu threeRows(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu fourRows(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu fiveRows(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu sixRows(int, net.minecraft.world.entity.player.Inventory);
+  public static net.minecraft.world.inventory.ChestMenu threeRows(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.Container);
+  public static net.minecraft.world.inventory.ChestMenu sixRows(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.Container);
+  public net.minecraft.world.inventory.ChestMenu(net.minecraft.world.inventory.MenuType<?>, int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.Container, int);
+  public boolean stillValid(net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player, int);
+  public void removed(net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.Container getContainer();
+  public int getRowCount();
+}
+===== net.minecraft.world.inventory.AbstractContainerMenu
+Compiled from "AbstractContainerMenu.java"
+public abstract class net.minecraft.world.inventory.AbstractContainerMenu {
+  public static final int SLOT_CLICKED_OUTSIDE;
+  public static final int CONTAINER_CLICK_PRIMARY;
+  public static final int CONTAINER_CLICK_SECONDARY;
+  public static final int QUICKCRAFT_TYPE_CHARITABLE;
+  public static final int QUICKCRAFT_TYPE_GREEDY;
+  public static final int QUICKCRAFT_TYPE_CLONE;
+  public static final int QUICKCRAFT_HEADER_START;
+  public static final int QUICKCRAFT_HEADER_CONTINUE;
+  public static final int QUICKCRAFT_HEADER_END;
+  public static final int CARRIED_SLOT_SIZE;
+  public static final int SLOTS_PER_ROW;
+  public static final int SLOT_SIZE;
+  public final net.minecraft.core.NonNullList<net.minecraft.world.inventory.Slot> slots;
+  public final int containerId;
+  public net.minecraft.world.inventory.MenuType<?> getType();
+  public boolean isValidSlotIndex(int);
+  public void addSlotListener(net.minecraft.world.inventory.ContainerListener);
+  public void setSynchronizer(net.minecraft.world.inventory.ContainerSynchronizer);
+  public void sendAllDataToRemote();
+  public void removeSlotListener(net.minecraft.world.inventory.ContainerListener);
+  public net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems();
+  public void broadcastChanges();
+  public void broadcastFullState();
+  public void setRemoteSlot(int, net.minecraft.world.item.ItemStack);
+  public void setRemoteSlotUnsafe(int, net.minecraft.network.HashedStack);
+  public void setRemoteCarried(net.minecraft.network.HashedStack);
+  public boolean clickMenuButton(net.minecraft.world.entity.player.Player, int);
+  public net.minecraft.world.inventory.Slot getSlot(int);
+  public abstract net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player, int);
+  public void setSelectedBundleItemIndex(int, int);
+  public void clicked(int, int, net.minecraft.world.inventory.ContainerInput, net.minecraft.world.entity.player.Player);
+  public boolean canTakeItemForPickAll(net.minecraft.world.item.ItemStack, net.minecraft.world.inventory.Slot);
+  public void removed(net.minecraft.world.entity.player.Player);
+  public void slotsChanged(net.minecraft.world.Container);
+  public void setItem(int, int, net.minecraft.world.item.ItemStack);
+  public void initializeContents(int, java.util.List<net.minecraft.world.item.ItemStack>, net.minecraft.world.item.ItemStack);
+  public void setData(int, int);
+  public abstract boolean stillValid(net.minecraft.world.entity.player.Player);
+  public static int getQuickcraftType(int);
+  public static int getQuickcraftHeader(int);
+  public static int getQuickcraftMask(int, int);
+  public static boolean isValidQuickcraftType(int, net.minecraft.world.entity.player.Player);
+  public static boolean canItemQuickReplace(net.minecraft.world.inventory.Slot, net.minecraft.world.item.ItemStack, boolean);
+  public static int getQuickCraftPlaceCount(int, int, net.minecraft.world.item.ItemStack);
+  public boolean canDragTo(net.minecraft.world.inventory.Slot);
+  public static int getRedstoneSignalFromBlockEntity(net.minecraft.world.level.block.entity.BlockEntity);
+  public static int getRedstoneSignalFromContainer(net.minecraft.world.Container);
+  public void setCarried(net.minecraft.world.item.ItemStack);
+  public net.minecraft.world.item.ItemStack getCarried();
+  public void suppressRemoteUpdates();
+  public void resumeRemoteUpdates();
+  public void transferState(net.minecraft.world.inventory.AbstractContainerMenu);
+  public java.util.OptionalInt findSlot(net.minecraft.world.Container, int);
+  public int getStateId();
+  public int incrementStateId();
+}
+===== net.minecraft.world.inventory.MenuType
+Compiled from "MenuType.java"
+public class net.minecraft.world.inventory.MenuType<T extends net.minecraft.world.inventory.AbstractContainerMenu> implements net.minecraft.world.flag.FeatureElement {
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x1;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x2;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x3;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x4;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x5;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ChestMenu> GENERIC_9x6;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.DispenserMenu> GENERIC_3x3;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.CrafterMenu> CRAFTER_3x3;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.AnvilMenu> ANVIL;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.BeaconMenu> BEACON;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.BlastFurnaceMenu> BLAST_FURNACE;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.BrewingStandMenu> BREWING_STAND;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.CraftingMenu> CRAFTING;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.EnchantmentMenu> ENCHANTMENT;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.FurnaceMenu> FURNACE;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.GrindstoneMenu> GRINDSTONE;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.HopperMenu> HOPPER;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.LecternMenu> LECTERN;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.LoomMenu> LOOM;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.MerchantMenu> MERCHANT;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.ShulkerBoxMenu> SHULKER_BOX;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.SmithingMenu> SMITHING;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.SmokerMenu> SMOKER;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.CartographyTableMenu> CARTOGRAPHY_TABLE;
+  public static final net.minecraft.world.inventory.MenuType<net.minecraft.world.inventory.StonecutterMenu> STONECUTTER;
+  public T create(int, net.minecraft.world.entity.player.Inventory);
+  public net.minecraft.world.flag.FeatureFlagSet requiredFeatures();
+}
+===== net.minecraft.world.SimpleMenuProvider
+Compiled from "SimpleMenuProvider.java"
+public final class net.minecraft.world.SimpleMenuProvider implements net.minecraft.world.MenuProvider {
+  public net.minecraft.world.SimpleMenuProvider(net.minecraft.world.inventory.MenuConstructor, net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getDisplayName();
+  public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.entity.player.Player);
+}
+===== net.minecraft.world.SimpleContainer
+Compiled from "SimpleContainer.java"
+public class net.minecraft.world.SimpleContainer implements net.minecraft.world.Container,net.minecraft.world.inventory.StackedContentsCompatible {
+  public net.minecraft.world.SimpleContainer(int);
+  public net.minecraft.world.SimpleContainer(net.minecraft.world.item.ItemStack...);
+  public net.minecraft.world.item.ItemStack getItem(int);
+  public java.util.List<net.minecraft.world.item.ItemStack> removeAllItems();
+  public net.minecraft.world.item.ItemStack removeItem(int, int);
+  public net.minecraft.world.item.ItemStack removeItemType(net.minecraft.world.item.Item, int);
+  public net.minecraft.world.item.ItemStack addItem(net.minecraft.world.item.ItemStack);
+  public boolean canAddItem(net.minecraft.world.item.ItemStack);
+  public net.minecraft.world.item.ItemStack removeItemNoUpdate(int);
+  public void setItem(int, net.minecraft.world.item.ItemStack);
+  public void setChanged();
+  public int getContainerSize();
+  public boolean isEmpty();
+  public boolean stillValid(net.minecraft.world.entity.player.Player);
+  public void clearContent();
+  public void fillStackedContents(net.minecraft.world.entity.player.StackedItemContents);
+  public java.lang.String toString();
+  public void fromItemList(net.minecraft.world.level.storage.ValueInput$TypedInputList<net.minecraft.world.item.ItemStack>);
+  public void storeAsItemList(net.minecraft.world.level.storage.ValueOutput$TypedOutputList<net.minecraft.world.item.ItemStack>);
+  public net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> getItems();
+}
+===== net.minecraft.world.item.component.ResolvableProfile
+Compiled from "ResolvableProfile.java"
+public abstract class net.minecraft.world.item.component.ResolvableProfile implements net.minecraft.world.item.component.TooltipProvider {
+  public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.ResolvableProfile> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.world.item.component.ResolvableProfile> STREAM_CODEC;
+  public static net.minecraft.world.item.component.ResolvableProfile createResolved(com.mojang.authlib.GameProfile);
+  public static net.minecraft.world.item.component.ResolvableProfile createUnresolved(java.lang.String);
+  public static net.minecraft.world.item.component.ResolvableProfile createUnresolved(java.util.UUID);
+  public abstract java.util.concurrent.CompletableFuture<com.mojang.authlib.GameProfile> resolveProfile(net.minecraft.server.players.ProfileResolver);
+  public com.mojang.authlib.GameProfile partialProfile();
+  public net.minecraft.world.entity.player.PlayerSkin$Patch skinPatch();
+  public abstract java.util.Optional<java.lang.String> name();
+}
+===== net.minecraft.world.item.component.ItemLore
+Compiled from "ItemLore.java"
+public final class net.minecraft.world.item.component.ItemLore extends java.lang.Record implements net.minecraft.world.item.component.TooltipProvider {
+  public static final net.minecraft.world.item.component.ItemLore EMPTY;
+  public static final int MAX_LINES;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.ItemLore> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.component.ItemLore> STREAM_CODEC;
+  public net.minecraft.world.item.component.ItemLore(java.util.List<net.minecraft.network.chat.Component>);
+  public net.minecraft.world.item.component.ItemLore(java.util.List<net.minecraft.network.chat.Component>, java.util.List<net.minecraft.network.chat.Component>);
+  public net.minecraft.world.item.component.ItemLore withLineAdded(net.minecraft.network.chat.Component);
+  public void addToTooltip(net.minecraft.world.item.Item$TooltipContext, java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag, net.minecraft.core.component.DataComponentGetter);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<net.minecraft.network.chat.Component> lines();
+  public java.util.List<net.minecraft.network.chat.Component> styledLines();
+}
+===== net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket
+Compiled from "ClientboundResourcePackPushPacket.java"
+public final class net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket extends java.lang.Record implements net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.common.ClientCommonPacketListener> {
+  public static final int MAX_HASH_LENGTH;
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket> STREAM_CODEC;
+  public net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket(java.util.UUID, java.lang.String, java.lang.String, boolean, java.util.Optional<net.minecraft.network.chat.Component>);
+  public net.minecraft.network.protocol.PacketType<net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket> type();
+  public void handle(net.minecraft.network.protocol.common.ClientCommonPacketListener);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.UUID id();
+  public java.lang.String url();
+  public java.lang.String hash();
+  public boolean required();
+  public java.util.Optional<net.minecraft.network.chat.Component> prompt();
+  public void handle(net.minecraft.network.PacketListener);
+}
+===== net.minecraft.world.scores.Scoreboard
+Compiled from "Scoreboard.java"
+public class net.minecraft.world.scores.Scoreboard {
+  public static final java.lang.String HIDDEN_SCORE_PREFIX;
+  public net.minecraft.world.scores.Scoreboard();
+  public net.minecraft.world.scores.Objective getObjective(java.lang.String);
+  public net.minecraft.world.scores.Objective addObjective(java.lang.String, net.minecraft.world.scores.criteria.ObjectiveCriteria, net.minecraft.network.chat.Component, net.minecraft.world.scores.criteria.ObjectiveCriteria$RenderType, boolean, net.minecraft.network.chat.numbers.NumberFormat);
+  public final void forAllObjectives(net.minecraft.world.scores.criteria.ObjectiveCriteria, net.minecraft.world.scores.ScoreHolder, java.util.function.Consumer<net.minecraft.world.scores.ScoreAccess>);
+  public net.minecraft.world.scores.ScoreAccess getOrCreatePlayerScore(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.Objective);
+  public net.minecraft.world.scores.ScoreAccess getOrCreatePlayerScore(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.Objective, boolean);
+  public net.minecraft.world.scores.ReadOnlyScoreInfo getPlayerScoreInfo(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.Objective);
+  public java.util.Collection<net.minecraft.world.scores.PlayerScoreEntry> listPlayerScores(net.minecraft.world.scores.Objective);
+  public java.util.Collection<net.minecraft.world.scores.Objective> getObjectives();
+  public java.util.Collection<java.lang.String> getObjectiveNames();
+  public java.util.Collection<net.minecraft.world.scores.ScoreHolder> getTrackedPlayers();
+  public void resetAllPlayerScores(net.minecraft.world.scores.ScoreHolder);
+  public void resetSinglePlayerScore(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.Objective);
+  public it.unimi.dsi.fastutil.objects.Object2IntMap<net.minecraft.world.scores.Objective> listPlayerScores(net.minecraft.world.scores.ScoreHolder);
+  public void removeObjective(net.minecraft.world.scores.Objective);
+  public void setDisplayObjective(net.minecraft.world.scores.DisplaySlot, net.minecraft.world.scores.Objective);
+  public net.minecraft.world.scores.Objective getDisplayObjective(net.minecraft.world.scores.DisplaySlot);
+  public net.minecraft.world.scores.PlayerTeam getPlayerTeam(java.lang.String);
+  public net.minecraft.world.scores.PlayerTeam addPlayerTeam(java.lang.String);
+  public void removePlayerTeam(net.minecraft.world.scores.PlayerTeam);
+  public boolean addPlayerToTeam(java.lang.String, net.minecraft.world.scores.PlayerTeam);
+  public boolean removePlayerFromTeam(java.lang.String);
+  public void removePlayerFromTeam(java.lang.String, net.minecraft.world.scores.PlayerTeam);
+  public java.util.Collection<java.lang.String> getTeamNames();
+  public java.util.Collection<net.minecraft.world.scores.PlayerTeam> getPlayerTeams();
+  public net.minecraft.world.scores.PlayerTeam getPlayersTeam(java.lang.String);
+  public void onObjectiveAdded(net.minecraft.world.scores.Objective);
+  public void onObjectiveChanged(net.minecraft.world.scores.Objective);
+  public void onObjectiveRemoved(net.minecraft.world.scores.Objective);
+  public void onPlayerRemoved(net.minecraft.world.scores.ScoreHolder);
+  public void onPlayerScoreRemoved(net.minecraft.world.scores.ScoreHolder, net.minecraft.world.scores.Objective);
+  public void onTeamAdded(net.minecraft.world.scores.PlayerTeam);
+  public void onTeamChanged(net.minecraft.world.scores.PlayerTeam);
+  public void onTeamRemoved(net.minecraft.world.scores.PlayerTeam);
+  public void entityRemoved(net.minecraft.world.entity.Entity);
+}
+===== net.minecraft.world.scores.PlayerTeam
+Compiled from "PlayerTeam.java"
+public class net.minecraft.world.scores.PlayerTeam extends net.minecraft.world.scores.Team {
+  public net.minecraft.world.scores.PlayerTeam(net.minecraft.world.scores.Scoreboard, java.lang.String);
+  public net.minecraft.world.scores.PlayerTeam$Packed pack();
+  public net.minecraft.world.scores.Scoreboard getScoreboard();
+  public java.lang.String getName();
+  public net.minecraft.network.chat.Component getDisplayName();
+  public net.minecraft.network.chat.MutableComponent getFormattedDisplayName();
+  public void setDisplayName(net.minecraft.network.chat.Component);
+  public void setPlayerPrefix(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getPlayerPrefix();
+  public void setPlayerSuffix(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getPlayerSuffix();
+  public java.util.Collection<java.lang.String> getPlayers();
+  public net.minecraft.network.chat.MutableComponent getFormattedName(net.minecraft.network.chat.Component);
+  public static net.minecraft.network.chat.MutableComponent formatNameForTeam(net.minecraft.world.scores.Team, net.minecraft.network.chat.Component);
+  public boolean isAllowFriendlyFire();
+  public void setAllowFriendlyFire(boolean);
+  public boolean canSeeFriendlyInvisibles();
+  public void setSeeFriendlyInvisibles(boolean);
+  public net.minecraft.world.scores.Team$Visibility getNameTagVisibility();
+  public net.minecraft.world.scores.Team$Visibility getDeathMessageVisibility();
+  public void setNameTagVisibility(net.minecraft.world.scores.Team$Visibility);
+  public void setDeathMessageVisibility(net.minecraft.world.scores.Team$Visibility);
+  public net.minecraft.world.scores.Team$CollisionRule getCollisionRule();
+  public void setCollisionRule(net.minecraft.world.scores.Team$CollisionRule);
+  public byte packOptions();
+  public void unpackOptions(byte);
+  public void setColor(java.util.Optional<net.minecraft.world.scores.TeamColor>);
+  public java.util.Optional<net.minecraft.world.scores.TeamColor> getColor();
+}
+===== net.minecraft.server.players.PlayerList
+Compiled from "PlayerList.java"
+public abstract class net.minecraft.server.players.PlayerList {
+  public static final java.io.File USERBANLIST_FILE;
+  public static final java.io.File IPBANLIST_FILE;
+  public static final java.io.File OPLIST_FILE;
+  public static final java.io.File WHITELIST_FILE;
+  public static final net.minecraft.network.chat.Component CHAT_FILTERED_FULL;
+  public static final net.minecraft.network.chat.Component DUPLICATE_LOGIN_DISCONNECT_MESSAGE;
+  public net.minecraft.server.players.PlayerList(net.minecraft.server.MinecraftServer, net.minecraft.core.LayeredRegistryAccess<net.minecraft.server.RegistryLayer>, net.minecraft.world.level.storage.PlayerDataStorage, net.minecraft.server.notifications.NotificationService);
+  public void placeNewPlayer(net.minecraft.network.Connection, net.minecraft.server.level.ServerPlayer, net.minecraft.server.network.CommonListenerCookie);
+  public void addWorldborderListener(net.minecraft.server.level.ServerLevel);
+  public java.util.Optional<net.minecraft.nbt.CompoundTag> loadPlayerData(net.minecraft.server.players.NameAndId);
+  public void remove(net.minecraft.server.level.ServerPlayer);
+  public net.minecraft.network.chat.Component canPlayerLogin(java.net.SocketAddress, net.minecraft.server.players.NameAndId);
+  public boolean disconnectAllPlayersWithProfile(java.util.UUID);
+  public net.minecraft.server.level.ServerPlayer respawn(net.minecraft.server.level.ServerPlayer, boolean, net.minecraft.world.entity.Entity$RemovalReason);
+  public void sendActivePlayerEffects(net.minecraft.server.level.ServerPlayer);
+  public void sendActiveEffects(net.minecraft.world.entity.LivingEntity, net.minecraft.server.network.ServerGamePacketListenerImpl);
+  public void sendPlayerPermissionLevel(net.minecraft.server.level.ServerPlayer);
+  public void tick();
+  public void broadcastAll(net.minecraft.network.protocol.Packet<?>);
+  public void broadcastAll(net.minecraft.network.protocol.Packet<?>, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>);
+  public void broadcastSystemToTeam(net.minecraft.world.entity.player.Player, net.minecraft.network.chat.Component);
+  public void broadcastSystemToAllExceptTeam(net.minecraft.world.entity.player.Player, net.minecraft.network.chat.Component);
+  public java.lang.String[] getPlayerNamesArray();
+  public net.minecraft.server.players.UserBanList getBans();
+  public net.minecraft.server.players.IpBanList getIpBans();
+  public void op(net.minecraft.server.players.NameAndId);
+  public void op(net.minecraft.server.players.NameAndId, java.util.Optional<net.minecraft.server.permissions.LevelBasedPermissionSet>, java.util.Optional<java.lang.Boolean>);
+  public void deop(net.minecraft.server.players.NameAndId);
+  public boolean isWhiteListed(net.minecraft.server.players.NameAndId);
+  public boolean isOp(net.minecraft.server.players.NameAndId);
+  public net.minecraft.server.level.ServerPlayer getPlayerByName(java.lang.String);
+  public void broadcast(net.minecraft.world.entity.player.Player, double, double, double, double, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, net.minecraft.network.protocol.Packet<?>);
+  public void saveAll();
+  public net.minecraft.server.players.UserWhiteList getWhiteList();
+  public java.lang.String[] getWhiteListNames();
+  public net.minecraft.server.players.ServerOpList getOps();
+  public java.lang.String[] getOpNames();
+  public void reloadWhiteList();
+  public void sendLevelInfo(net.minecraft.server.level.ServerPlayer, net.minecraft.server.level.ServerLevel);
+  public void sendAllPlayerInfo(net.minecraft.server.level.ServerPlayer);
+  public int getPlayerCount();
+  public int getMaxPlayers();
+  public boolean isUsingWhitelist();
+  public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayersWithAddress(java.lang.String);
+  public int getViewDistance();
+  public int getSimulationDistance();
+  public net.minecraft.server.MinecraftServer getServer();
+  public void removeAll();
+  public void broadcastSystemMessage(net.minecraft.network.chat.Component, boolean);
+  public void broadcastSystemMessage(net.minecraft.network.chat.Component, java.util.function.Function<net.minecraft.server.level.ServerPlayer, net.minecraft.network.chat.Component>, boolean);
+  public void broadcastChatMessage(net.minecraft.network.chat.PlayerChatMessage, net.minecraft.commands.CommandSourceStack, net.minecraft.network.chat.ChatType$Bound);
+  public void broadcastChatMessage(net.minecraft.network.chat.PlayerChatMessage, net.minecraft.server.level.ServerPlayer, net.minecraft.network.chat.ChatType$Bound);
+  public net.minecraft.stats.ServerStatsCounter getPlayerStats(net.minecraft.world.entity.player.Player);
+  public net.minecraft.server.PlayerAdvancements getPlayerAdvancements(net.minecraft.server.level.ServerPlayer);
+  public void setViewDistance(int);
+  public void setSimulationDistance(int);
+  public java.util.List<net.minecraft.server.level.ServerPlayer> getPlayers();
+  public java.util.Map<java.util.UUID, net.minecraft.server.level.ServerPlayer> getPlayersByUUID();
+  public net.minecraft.server.level.ServerPlayer getPlayer(java.util.UUID);
+  public net.minecraft.server.level.ServerPlayer getPlayer(java.lang.String);
+  public boolean canBypassPlayerLimit(net.minecraft.server.players.NameAndId);
+  public void reloadResources();
+}
+===== net.minecraft.server.level.ServerPlayer
+Compiled from "ServerPlayer.java"
+public class net.minecraft.server.level.ServerPlayer extends net.minecraft.world.entity.player.Player {
+  public static final double BLOCK_INTERACTION_DISTANCE_VERIFICATION_BUFFER;
+  public static final double ENTITY_INTERACTION_DISTANCE_VERIFICATION_BUFFER;
+  public static final int ENDER_PEARL_TICKET_RADIUS;
+  public static final java.lang.String ENDER_PEARLS_TAG;
+  public static final java.lang.String ENDER_PEARL_DIMENSION_TAG;
+  public static final java.lang.String TAG_DIMENSION;
+  public net.minecraft.server.network.ServerGamePacketListenerImpl connection;
+  public final net.minecraft.server.level.ServerPlayerGameMode gameMode;
+  public boolean seenCredits;
+  public final java.lang.Object object;
+  public boolean wonGame;
+  public net.minecraft.server.level.ServerPlayer(net.minecraft.server.MinecraftServer, net.minecraft.server.level.ServerLevel, com.mojang.authlib.GameProfile, net.minecraft.server.level.ClientInformation);
+  public net.minecraft.core.BlockPos adjustSpawnLocation(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+  public void loadAndSpawnParentVehicle(net.minecraft.world.level.storage.ValueInput);
+  public void loadAndSpawnEnderPearls(net.minecraft.world.level.storage.ValueInput);
+  public void setExperiencePoints(int);
+  public void setExperienceLevels(int);
+  public void giveExperienceLevels(int);
+  public void onEnchantmentPerformed(net.minecraft.world.item.ItemStack, int);
+  public void initInventoryMenu();
+  public void onEnterCombat();
+  public void onLeaveCombat();
+  public void onInsideBlock(net.minecraft.world.level.block.state.BlockState);
+  public void tick();
+  public void doTick();
+  public void handleShoulderEntities();
+  public boolean setEntityOnShoulder(net.minecraft.nbt.CompoundTag);
+  public void resetFallDistance();
+  public void trackStartFallingPosition();
+  public void trackEnteredOrExitedLavaOnVehicle();
+  public void die(net.minecraft.world.damagesource.DamageSource);
+  public void awardKillScore(net.minecraft.world.entity.Entity, net.minecraft.world.damagesource.DamageSource);
+  public boolean hurtServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource, float);
+  public boolean canHarmPlayer(net.minecraft.world.entity.player.Player);
+  public net.minecraft.world.level.portal.TeleportTransition findRespawnPositionAndUseSpawnBlock(boolean, net.minecraft.world.level.portal.TeleportTransition$PostTeleportTransition);
+  public boolean isReceivingWaypoints();
+  public void sendPostEffects();
+  public boolean addPostEffect(net.minecraft.resources.Identifier);
+  public boolean clearPostEffects();
+  public java.util.List<net.minecraft.resources.Identifier> getPostEffects();
+  public boolean removePostEffect(net.minecraft.resources.Identifier);
+  public void showEndCredits();
+  public net.minecraft.server.level.ServerPlayer teleport(net.minecraft.world.level.portal.TeleportTransition);
+  public void forceSetRotation(float, boolean, float, boolean);
+  public boolean broadcastToPlayer(net.minecraft.server.level.ServerPlayer);
+  public void take(net.minecraft.world.entity.Entity, int);
+  public com.mojang.datafixers.util.Either<net.minecraft.world.entity.player.Player$BedSleepingProblem, net.minecraft.util.Unit> startSleepInBed(net.minecraft.world.level.block.AbstractBedBlock, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.attribute.BedRule, net.minecraft.core.BlockPos);
+  public boolean startSleeping(net.minecraft.core.BlockPos);
+  public void stopSleepInBed(boolean, boolean);
+  public boolean isInvulnerableTo(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource);
+  public void onExplosionHit(net.minecraft.world.entity.Entity);
+  public void openTextEdit(net.minecraft.world.level.block.entity.SignBlockEntity, net.minecraft.world.level.block.entity.SignTextSlot);
+  public void openDialog(net.minecraft.core.Holder<net.minecraft.server.dialog.Dialog>);
+  public java.util.OptionalInt openMenu(net.minecraft.world.MenuProvider);
+  public void sendMerchantOffers(int, net.minecraft.world.item.trading.MerchantOffers, int, int, boolean, boolean);
+  public void openHorseInventory(net.minecraft.world.entity.animal.equine.AbstractHorse, net.minecraft.world.Container);
+  public void openNautilusInventory(net.minecraft.world.entity.animal.nautilus.AbstractNautilus, net.minecraft.world.Container);
+  public void openItemGui(net.minecraft.world.item.ItemStack, net.minecraft.world.InteractionHand);
+  public void openCommandBlock(net.minecraft.world.level.block.entity.CommandBlockEntity);
+  public void closeContainer();
+  public void doCloseContainer();
+  public void rideTick();
+  public void checkMovementStatistics(double, double, double);
+  public void awardStat(net.minecraft.stats.Stat<?>, int);
+  public void resetStat(net.minecraft.stats.Stat<?>);
+  public int awardRecipes(java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>>);
+  public void triggerRecipeCrafted(net.minecraft.world.item.crafting.RecipeHolder<?>, java.util.List<net.minecraft.world.item.ItemStack>);
+  public void awardRecipesByKey(java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>>>);
+  public int resetRecipes(java.util.Collection<net.minecraft.world.item.crafting.RecipeHolder<?>>);
+  public void jumpFromGround();
+  public void giveExperiencePoints(int);
+  public void disconnect();
+  public boolean hasDisconnected();
+  public void resetSentInfo();
+  public void lookAt(net.minecraft.commands.arguments.EntityAnchorArgument$Anchor, net.minecraft.world.phys.Vec3);
+  public void lookAt(net.minecraft.commands.arguments.EntityAnchorArgument$Anchor, net.minecraft.world.entity.Entity, net.minecraft.commands.arguments.EntityAnchorArgument$Anchor);
+  public void restoreFrom(net.minecraft.server.level.ServerPlayer, boolean);
+  public void teleportTo(double, double, double);
+  public void teleportRelative(double, double, double);
+  public boolean teleportTo(net.minecraft.server.level.ServerLevel, double, double, double, java.util.Set<net.minecraft.world.entity.Relative>, float, float, boolean);
+  public void snapTo(double, double, double);
+  public void crit(net.minecraft.world.entity.Entity);
+  public void magicCrit(net.minecraft.world.entity.Entity);
+  public void onUpdateAbilities();
+  public net.minecraft.server.level.ServerLevel level();
+  public boolean setGameMode(net.minecraft.world.level.GameType);
+  public net.minecraft.world.level.GameType gameMode();
+  public net.minecraft.commands.CommandSource commandSource();
+  public net.minecraft.commands.CommandSourceStack createCommandSourceStack();
+  public void sendSystemMessage(net.minecraft.network.chat.Component);
+  public void sendOverlayMessage(net.minecraft.network.chat.Component);
+  public void sendBuildLimitMessage(boolean, int);
+  public void sendSpawnProtectionMessage(net.minecraft.core.BlockPos);
+  public void sendSystemMessage(net.minecraft.network.chat.Component, boolean);
+  public void sendChatMessage(net.minecraft.network.chat.OutgoingChatMessage, boolean, net.minecraft.network.chat.ChatType$Bound);
+  public java.lang.String getIpAddress();
+  public void updateOptions(net.minecraft.server.level.ClientInformation);
+  public net.minecraft.server.level.ClientInformation clientInformation();
+  public boolean canChatInColor();
+  public net.minecraft.world.entity.player.ChatVisiblity getChatVisibility();
+  public int requestedViewDistance();
+  public void sendServerStatus(net.minecraft.network.protocol.status.ServerStatus);
+  public net.minecraft.server.permissions.PermissionSet permissions();
+  public void resetLastActionTime();
+  public net.minecraft.stats.ServerStatsCounter getStats();
+  public net.minecraft.stats.ServerRecipeBook getRecipeBook();
+  public net.minecraft.world.entity.Entity getCamera();
+  public void setCamera(net.minecraft.world.entity.Entity);
+  public long getLastActionTime();
+  public net.minecraft.network.chat.Component getTabListDisplayName();
+  public int getTabListOrder();
+  public boolean isChangingDimension();
+  public void hasChangedDimension();
+  public net.minecraft.server.PlayerAdvancements getAdvancements();
+  public net.minecraft.server.level.ServerPlayer$RespawnConfig getRespawnConfig();
+  public void copyRespawnPosition(net.minecraft.server.level.ServerPlayer);
+  public void setRespawnPosition(net.minecraft.server.level.ServerPlayer$RespawnConfig, boolean);
+  public net.minecraft.core.SectionPos getLastSectionPos();
+  public void setLastSectionPos(net.minecraft.core.SectionPos);
+  public net.minecraft.server.level.ChunkTrackingView getChunkTrackingView();
+  public void setChunkTrackingView(net.minecraft.server.level.ChunkTrackingView);
+  public net.minecraft.world.entity.item.ItemEntity drop(net.minecraft.world.item.ItemStack, boolean, net.minecraft.util.Prediction);
+  public net.minecraft.server.network.TextFilter getTextFilter();
+  public void setServerLevel(net.minecraft.server.level.ServerLevel);
+  public boolean isTextFilteringEnabled();
+  public boolean shouldFilterMessageTo(net.minecraft.server.level.ServerPlayer);
+  public boolean mayInteract(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+  public void drop(boolean);
+  public void handleExtraItemsCreatedOnUse(net.minecraft.world.item.ItemStack);
+  public boolean allowsListing();
+  public net.minecraft.world.entity.monster.warden.WardenSpawnTracker getWardenSpawnTracker();
+  public void setSpawnExtraParticlesOnFall(boolean);
+  public void onItemPickup(net.minecraft.world.entity.item.ItemEntity);
+  public void setChatSession(net.minecraft.network.chat.RemoteChatSession);
+  public net.minecraft.network.chat.RemoteChatSession getChatSession();
+  public void indicateDamage(double, double);
+  public boolean startRiding(net.minecraft.world.entity.Entity, boolean, boolean);
+  public void removeVehicle();
+  public net.minecraft.network.protocol.game.CommonPlayerSpawnInfo createCommonSpawnInfo(net.minecraft.server.level.ServerLevel);
+  public void setRaidOmenPosition(net.minecraft.core.BlockPos);
+  public void clearRaidOmenPosition();
+  public net.minecraft.core.BlockPos getRaidOmenPosition();
+  public net.minecraft.world.phys.Vec3 getKnownMovement();
+  public net.minecraft.world.phys.Vec3 getKnownSpeed();
+  public void setKnownMovement(net.minecraft.world.phys.Vec3);
+  public void onEquippedItemBroken(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.EquipmentSlot);
+  public net.minecraft.world.entity.player.Input getLastClientInput();
+  public void setLastClientInput(net.minecraft.world.entity.player.Input);
+  public net.minecraft.world.phys.Vec3 getLastClientMoveIntent();
+  public void registerEnderPearl(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
+  public void deregisterEnderPearl(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
+  public java.util.Set<net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl> getEnderPearls();
+  public net.minecraft.nbt.CompoundTag getShoulderEntityLeft();
+  public net.minecraft.nbt.CompoundTag getShoulderEntityRight();
+  public long registerAndUpdateEnderPearlTicket(net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl);
+  public static long placeEnderPearlTicket(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.ChunkPos);
+  public void requestDebugSubscriptions(java.util.Set<net.minecraft.util.debug.DebugSubscription<?>>);
+  public java.util.Set<net.minecraft.util.debug.DebugSubscription<?>> debugSubscriptions();
+  public void swingAndResetAttackStrength(net.minecraft.world.InteractionHand, net.minecraft.world.item.component.SwingAnimation, boolean);
+  public net.minecraft.world.level.Level level();
+  public net.minecraft.world.entity.Entity teleport(net.minecraft.world.level.portal.TeleportTransition);
+}
+===== net.minecraft.commands.Commands
+Compiled from "Commands.java"
+public class net.minecraft.commands.Commands {
+  public static final java.lang.String COMMAND_PREFIX;
+  public static final net.minecraft.server.permissions.PermissionCheck LEVEL_ALL;
+  public static final net.minecraft.server.permissions.PermissionCheck LEVEL_MODERATORS;
+  public static final net.minecraft.server.permissions.PermissionCheck LEVEL_GAMEMASTERS;
+  public static final net.minecraft.server.permissions.PermissionCheck LEVEL_ADMINS;
+  public static final net.minecraft.server.permissions.PermissionCheck LEVEL_OWNERS;
+  public net.minecraft.commands.Commands(net.minecraft.commands.Commands$CommandSelection, net.minecraft.commands.CommandBuildContext);
+  public static <S> com.mojang.brigadier.ParseResults<S> mapSource(com.mojang.brigadier.ParseResults<S>, java.util.function.UnaryOperator<S>);
+  public void performPrefixedCommand(net.minecraft.commands.CommandSourceStack, java.lang.String);
+  public static java.lang.String trimOptionalPrefix(java.lang.String);
+  public void performCommand(com.mojang.brigadier.ParseResults<net.minecraft.commands.CommandSourceStack>, java.lang.String);
+  public static void executeCommandInContext(net.minecraft.commands.CommandSourceStack, java.util.function.Consumer<net.minecraft.commands.execution.ExecutionContext<net.minecraft.commands.CommandSourceStack>>);
+  public void sendCommands(net.minecraft.server.level.ServerPlayer);
+  public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> literal(java.lang.String);
+  public static <T> com.mojang.brigadier.builder.RequiredArgumentBuilder<net.minecraft.commands.CommandSourceStack, T> argument(java.lang.String, com.mojang.brigadier.arguments.ArgumentType<T>);
+  public static java.util.function.Predicate<java.lang.String> createValidator(net.minecraft.commands.Commands$ParseFunction);
+  public com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> getDispatcher();
+  public static <S> void validateParseResults(com.mojang.brigadier.ParseResults<S>) throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public static <S> com.mojang.brigadier.exceptions.CommandSyntaxException getParseException(com.mojang.brigadier.ParseResults<S>);
+  public static net.minecraft.commands.CommandBuildContext createValidationContext(net.minecraft.core.HolderLookup$Provider);
+  public static void validate();
+  public static <T extends net.minecraft.server.permissions.PermissionSetSupplier> net.minecraft.server.permissions.PermissionProviderCheck<T> hasPermission(net.minecraft.server.permissions.PermissionCheck);
+  public static net.minecraft.commands.CommandSourceStack createCompilationContext(net.minecraft.server.permissions.PermissionSet);
+}
+===== net.minecraft.commands.CommandSourceStack
+Compiled from "CommandSourceStack.java"
+public class net.minecraft.commands.CommandSourceStack implements net.minecraft.commands.SharedSuggestionProvider, net.minecraft.commands.ExecutionCommandSource<net.minecraft.commands.CommandSourceStack> {
+  public static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType ERROR_NOT_PLAYER;
+  public static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType ERROR_NOT_ENTITY;
+  public net.minecraft.commands.CommandSourceStack(net.minecraft.commands.CommandSource, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec2, net.minecraft.server.level.ServerLevel, net.minecraft.server.permissions.PermissionSet, net.minecraft.server.MinecraftServer, net.minecraft.world.entity.Entity);
+  public net.minecraft.commands.CommandSourceStack(net.minecraft.commands.CommandSource, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec2, net.minecraft.server.level.ServerLevel, net.minecraft.server.permissions.PermissionSet, net.minecraft.network.chat.Component, net.minecraft.server.MinecraftServer);
+  public net.minecraft.commands.CommandSourceStack withSource(net.minecraft.commands.CommandSource);
+  public net.minecraft.commands.CommandSourceStack withEntity(net.minecraft.world.entity.Entity);
+  public net.minecraft.commands.CommandSourceStack withPosition(net.minecraft.world.phys.Vec3);
+  public net.minecraft.commands.CommandSourceStack withRotation(net.minecraft.world.phys.Vec2);
+  public net.minecraft.commands.CommandSourceStack withCallback(net.minecraft.commands.CommandResultCallback);
+  public net.minecraft.commands.CommandSourceStack withCallback(net.minecraft.commands.CommandResultCallback, java.util.function.BinaryOperator<net.minecraft.commands.CommandResultCallback>);
+  public net.minecraft.commands.CommandSourceStack withSuppressedOutput();
+  public net.minecraft.commands.CommandSourceStack withPermission(net.minecraft.server.permissions.PermissionSet);
+  public net.minecraft.commands.CommandSourceStack withMaximumPermission(net.minecraft.server.permissions.PermissionSet);
+  public net.minecraft.commands.CommandSourceStack withAnchor(net.minecraft.commands.arguments.EntityAnchorArgument$Anchor);
+  public net.minecraft.commands.CommandSourceStack withLevel(net.minecraft.server.level.ServerLevel);
+  public net.minecraft.commands.CommandSourceStack facing(net.minecraft.world.entity.Entity, net.minecraft.commands.arguments.EntityAnchorArgument$Anchor);
+  public net.minecraft.commands.CommandSourceStack facing(net.minecraft.world.phys.Vec3);
+  public net.minecraft.commands.CommandSourceStack withSigningContext(net.minecraft.commands.CommandSigningContext, net.minecraft.util.TaskChainer);
+  public net.minecraft.network.chat.Component getDisplayName();
+  public java.lang.String getTextName();
+  public net.minecraft.server.permissions.PermissionSet permissions();
+  public net.minecraft.world.phys.Vec3 getPosition();
+  public net.minecraft.server.level.ServerLevel getLevel();
+  public net.minecraft.world.entity.Entity getEntity();
+  public net.minecraft.world.entity.Entity getEntityOrException() throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public net.minecraft.server.level.ServerPlayer getPlayerOrException() throws com.mojang.brigadier.exceptions.CommandSyntaxException;
+  public net.minecraft.server.level.ServerPlayer getPlayer();
+  public boolean isPlayer();
+  public net.minecraft.world.phys.Vec2 getRotation();
+  public net.minecraft.server.MinecraftServer getServer();
+  public net.minecraft.commands.arguments.EntityAnchorArgument$Anchor getAnchor();
+  public net.minecraft.commands.CommandSigningContext getSigningContext();
+  public net.minecraft.util.TaskChainer getChatMessageChainer();
+  public boolean shouldFilterMessageTo(net.minecraft.server.level.ServerPlayer);
+  public void sendChatMessage(net.minecraft.network.chat.OutgoingChatMessage, boolean, net.minecraft.network.chat.ChatType$Bound);
+  public void sendSystemMessage(net.minecraft.network.chat.Component);
+  public void sendSuccess(java.util.function.Supplier<net.minecraft.network.chat.Component>, boolean);
+  public void sendFailure(net.minecraft.network.chat.Component);
+  public net.minecraft.commands.CommandResultCallback callback();
+  public java.util.Collection<java.lang.String> getOnlinePlayerNames();
+  public java.util.Collection<java.lang.String> getAllTeams();
+  public java.util.stream.Stream<net.minecraft.resources.Identifier> getAvailableSounds();
+  public java.util.stream.Stream<net.minecraft.resources.Identifier> getAvailablePostEffects();
+  public java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> customSuggestion(com.mojang.brigadier.context.CommandContext<?>);
+  public <E> java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestRegistryElements(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<E>>, net.minecraft.commands.SharedSuggestionProvider$ElementSuggestionType, com.mojang.brigadier.suggestion.SuggestionsBuilder, com.mojang.brigadier.context.CommandContext<?>, java.util.function.Predicate<E>);
+  public java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> levels();
+  public net.minecraft.core.RegistryAccess registryAccess();
+  public net.minecraft.world.flag.FeatureFlagSet enabledFeatures();
+  public com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> dispatcher();
+  public void handleError(com.mojang.brigadier.exceptions.CommandExceptionType, com.mojang.brigadier.Message, boolean, net.minecraft.commands.execution.TraceCallbacks);
+  public boolean isSilent();
+  public net.minecraft.commands.ExecutionCommandSource withCallback(net.minecraft.commands.CommandResultCallback);
+}
+===== net.minecraft.server.permissions.PermissionLevel
+Compiled from "PermissionLevel.java"
+public final class net.minecraft.server.permissions.PermissionLevel extends java.lang.Enum<net.minecraft.server.permissions.PermissionLevel> implements net.minecraft.util.StringRepresentable {
+  public static final net.minecraft.server.permissions.PermissionLevel ALL;
+  public static final net.minecraft.server.permissions.PermissionLevel MODERATORS;
+  public static final net.minecraft.server.permissions.PermissionLevel GAMEMASTERS;
+  public static final net.minecraft.server.permissions.PermissionLevel ADMINS;
+  public static final net.minecraft.server.permissions.PermissionLevel OWNERS;
+  public static final com.mojang.serialization.Codec<net.minecraft.server.permissions.PermissionLevel> CODEC;
+  public static final com.mojang.serialization.Codec<net.minecraft.server.permissions.PermissionLevel> INT_CODEC;
+  public static net.minecraft.server.permissions.PermissionLevel[] values();
+  public static net.minecraft.server.permissions.PermissionLevel valueOf(java.lang.String);
+  public boolean isEqualOrHigherThan(net.minecraft.server.permissions.PermissionLevel);
+  public static net.minecraft.server.permissions.PermissionLevel byId(int);
+  public int id();
+  public java.lang.String getSerializedName();
+}
+===== net.minecraft.ChatFormatting
+Compiled from "ChatFormatting.java"
+public final class net.minecraft.ChatFormatting extends java.lang.Enum<net.minecraft.ChatFormatting> {
+  public static final net.minecraft.ChatFormatting BLACK;
+  public static final net.minecraft.ChatFormatting DARK_BLUE;
+  public static final net.minecraft.ChatFormatting DARK_GREEN;
+  public static final net.minecraft.ChatFormatting DARK_AQUA;
+  public static final net.minecraft.ChatFormatting DARK_RED;
+  public static final net.minecraft.ChatFormatting DARK_PURPLE;
+  public static final net.minecraft.ChatFormatting GOLD;
+  public static final net.minecraft.ChatFormatting GRAY;
+  public static final net.minecraft.ChatFormatting DARK_GRAY;
+  public static final net.minecraft.ChatFormatting BLUE;
+  public static final net.minecraft.ChatFormatting GREEN;
+  public static final net.minecraft.ChatFormatting AQUA;
+  public static final net.minecraft.ChatFormatting RED;
+  public static final net.minecraft.ChatFormatting LIGHT_PURPLE;
+  public static final net.minecraft.ChatFormatting YELLOW;
+  public static final net.minecraft.ChatFormatting WHITE;
+  public static final net.minecraft.ChatFormatting OBFUSCATED;
+  public static final net.minecraft.ChatFormatting BOLD;
+  public static final net.minecraft.ChatFormatting STRIKETHROUGH;
+  public static final net.minecraft.ChatFormatting UNDERLINE;
+  public static final net.minecraft.ChatFormatting ITALIC;
+  public static final net.minecraft.ChatFormatting RESET;
+  public static final char PREFIX_CODE;
+  public static net.minecraft.ChatFormatting[] values();
+  public static net.minecraft.ChatFormatting valueOf(java.lang.String);
+  public java.lang.String toString();
+  public static java.lang.String stripFormatting(java.lang.String);
+  public static net.minecraft.ChatFormatting getByCode(char);
+}
+===== net.minecraft.network.chat.MutableComponent
+Compiled from "MutableComponent.java"
+public final class net.minecraft.network.chat.MutableComponent implements net.minecraft.network.chat.Component {
+  public static net.minecraft.network.chat.MutableComponent create(net.minecraft.network.chat.ComponentContents);
+  public net.minecraft.network.chat.ComponentContents getContents();
+  public java.util.List<net.minecraft.network.chat.Component> getSiblings();
+  public net.minecraft.network.chat.MutableComponent setStyle(net.minecraft.network.chat.Style);
+  public net.minecraft.network.chat.Style getStyle();
+  public net.minecraft.network.chat.MutableComponent append(java.lang.String);
+  public net.minecraft.network.chat.MutableComponent append(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.MutableComponent withStyle(java.util.function.UnaryOperator<net.minecraft.network.chat.Style>);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.network.chat.Style);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting...);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting);
+  public net.minecraft.network.chat.MutableComponent withColor(int);
+  public net.minecraft.network.chat.MutableComponent withColor(net.minecraft.network.chat.TextColor);
+  public net.minecraft.network.chat.MutableComponent withoutShadow();
+  public net.minecraft.util.FormattedCharSequence getVisualOrderText();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}

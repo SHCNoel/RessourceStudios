@@ -1,0 +1,67 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :compileJava
+/home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/AdminMenu.java:316: error: cannot find symbol
+        return item(Items.GRAY_STAINED_GLASS_PANE, " ");
+                         ^
+  symbol:   variable GRAY_STAINED_GLASS_PANE
+  location: class Items
+/home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/RankManager.java:180: error: incompatible types: ChatFormatting cannot be converted to Optional<TeamColor>
+        if (fmt != null) team.setColor(fmt);
+                                       ^
+/home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/RankManager.java:190: error: cannot find symbol
+                if (f != null && f.isColor()) return f;
+                                  ^
+  symbol:   method isColor()
+  location: variable f of type ChatFormatting
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+3 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/RessourceStudios/RessourceStudios/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/AdminMenu.java:316: error: cannot find symbol
+          return item(Items.GRAY_STAINED_GLASS_PANE, " ");
+                           ^
+    symbol:   variable GRAY_STAINED_GLASS_PANE
+    location: class Items
+  /home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/RankManager.java:180: error: incompatible types: ChatFormatting cannot be converted to Optional<TeamColor>
+          if (fmt != null) team.setColor(fmt);
+                                         ^
+  /home/runner/work/RessourceStudios/RessourceStudios/src/main/java/ch/voidline/ranks/RankManager.java:190: error: cannot find symbol
+                  if (f != null && f.isColor()) return f;
+                                    ^
+    symbol:   method isColor()
+    location: variable f of type ChatFormatting
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 46s
+1 actionable task: 1 executed
